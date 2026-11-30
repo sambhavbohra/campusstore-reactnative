@@ -31,6 +31,24 @@ Scan the QR code with Expo Go, or press `i` / `a` for a simulator.
 - Home renders the cards with `categories.map(...)` (keyed by `category.id`) in a 2-column `flexWrap` grid.
 - Tapping a card shows an `Alert` with that category's name.
 
+### Assignment 3 — Category navigation
+- Root `src/app/_layout.tsx` is now a **Stack**; Home and Explore moved into `src/app/(tabs)/`, whose `_layout.tsx` renders the existing native tab navigator.
+- One dynamic screen, `src/app/category/[id].tsx`, handles every category (no per-category files).
+- Tapping a category card calls `router.push({ pathname: '/category/[id]', params: { id: category.id } })` instead of showing an alert.
+- The category screen reads `id` with typed `useLocalSearchParams<{ id: string }>()` and looks it up with `categories.find(...)`.
+- Header title is `category?.name ?? 'Category'`; the screen shows the category name and a "Products coming next" placeholder.
+- Unknown IDs (e.g. `/category/999`) show a "Category not found" message instead of crashing. Back returns to Home.
+
+**Navigation flow**
+
+```text
+Root Stack
+├── (tabs)            ← native tabs, header hidden
+│   ├── Home          ← index.tsx: search + category grid
+│   └── Explore       ← explore.tsx
+└── category/[id]     ← pushed on top of the tabs when a card is tapped
+```
+
 ## Screenshots
 
 ### Assignment 1
@@ -46,3 +64,15 @@ Scan the QR code with Expo Go, or press `i` / `a` for a simulator.
 | <img src="screenshots/assignment-2/category-grid.png" width="220" /> | <img src="screenshots/assignment-2/category-alert.png" width="220" /> | <img src="screenshots/assignment-2/search-preview.png" width="220" /> |
 
 Demo: [screenshots/assignment-2/Assignment2.MP4](screenshots/assignment-2/Assignment2.MP4)
+
+### Assignment 3
+
+| Category detail (Stack) | Home with tabs |
+|---|---|
+| <img src="screenshots/assignment-3/category-detail.png" width="220" /> | <img src="screenshots/assignment-3/home-search-tabs.png" width="220" /> |
+
+Invalid route `/category/999`:
+
+<img src="screenshots/assignment-3/category-not-found.png" width="600" />
+
+Demo: [screenshots/assignment-3/Assignment3.MP4](screenshots/assignment-3/Assignment3.MP4)
