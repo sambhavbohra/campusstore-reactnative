@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Image, StyleSheet, Text, View } from 'react-native';
 
 import ProductCard from '@/components/ProductCard';
 import { categories } from '@/data/categories';
@@ -15,38 +15,55 @@ export default function CategoryScreen() {
   const categoryProducts = products.filter((product) => product.categoryId === id);
 
   const handleAdd = (product: Product) => {
-    Alert.alert('Cart coming soon', `${product.name} (₹${product.price}) can't be added yet — the cart is coming soon!`);
+    Alert.alert(
+      'Cart coming soon',
+      `${product.name} (₹${product.price}) can't be added yet — the cart is coming soon!`,
+    );
   };
 
   return (
     <>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
 
-      {category ? (
-        <ScrollView
-          contentContainerStyle={styles.content}
-          contentInsetAdjustmentBehavior="automatic" // iOS: start content below the see-through header
-        >
-          <Image source={{ uri: category.image }} style={styles.banner} />
-          <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.meta}>
-            {categoryProducts.length} items available on campus
-          </Text>
-
-          <View style={styles.grid}>
-            {categoryProducts.map((product) => (
-              <ProductCard key={product.id} product={product} onAdd={handleAdd} />
-            ))}
-          </View>
-        </ScrollView>
-      ) : (
+      {/* Invalid id: a completely different view from the empty-category state */}
+      {!category ? (
         <View style={styles.notFound}>
           <Text style={styles.notFoundEmoji}>🔍</Text>
           <Text style={styles.title}>Category not found</Text>
-          <Text style={styles.notFoundText}>
+          <Text style={styles.messageText}>
             There is no category with ID &quot;{id}&quot;. Go back and pick one from Home.
           </Text>
         </View>
+      ) : (
+        <FlatList
+          data={categoryProducts}
+          renderItem={({ item }) => <ProductCard product={item} onAdd={handleAdd} />}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          columnWrapperStyle={styles.row}
+          contentContainerStyle={styles.content}
+          contentInsetAdjustmentBehavior="automatic" // iOS: start content below the see-through header
+          ListHeaderComponent={
+            <View style={styles.header}>
+              <Image source={{ uri: category.image }} style={styles.banner} />
+              <Text style={styles.title}>{category.name}</Text>
+              <Text style={styles.meta}>
+                {categoryProducts.length} {categoryProducts.length === 1 ? 'item' : 'items'}{' '}
+                available on campus
+              </Text>
+            </View>
+          }
+          ListEmptyComponent={
+            <View style={styles.empty}>
+              <Text style={styles.emptyEmoji}>📦</Text>
+              <Text style={styles.emptyTitle}>Restocking soon</Text>
+              <Text style={styles.messageText}>
+                {category.name} is a real category, but there are no products in it yet. Check back
+                after the next campus delivery!
+              </Text>
+            </View>
+          }
+        />
       )}
     </>
   );
@@ -55,7 +72,13 @@ export default function CategoryScreen() {
 const styles = StyleSheet.create({
   content: {
     padding: 16,
-    gap: 12,
+  },
+  header: {
+    gap: 8,
+    marginBottom: 16,
+  },
+  row: {
+    justifyContent: 'space-between', // 2 cards per row, gap in the middle
   },
   banner: {
     width: '100%',
@@ -72,10 +95,20 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#7A8599',
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+  empty: {
+    alignItems: 'center',
+    backgroundColor: '#FFF6D6',
+    borderRadius: 16,
+    padding: 24,
+    gap: 8,
+  },
+  emptyEmoji: {
+    fontSize: 40,
+  },
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1E2A4A',
   },
   notFound: {
     flex: 1,
@@ -87,7 +120,7 @@ const styles = StyleSheet.create({
   notFoundEmoji: {
     fontSize: 48,
   },
-  notFoundText: {
+  messageText: {
     fontSize: 15,
     lineHeight: 22,
     color: '#4A5568',

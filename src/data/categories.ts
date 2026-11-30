@@ -30,4 +30,10 @@ export const categories: Category[] = [
     name: 'Room Essentials',
     image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400&q=70',
   },
+  {
+    // Valid category with NO products yet — shows the FlatList empty state
+    id: '6',
+    name: 'Lab Supplies',
+    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&q=70',
+  },
 ];
