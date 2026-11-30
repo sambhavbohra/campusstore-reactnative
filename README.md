@@ -39,6 +39,15 @@ Scan the QR code with Expo Go, or press `i` / `a` for a simulator.
 - Header title is `category?.name ?? 'Category'`; the screen shows the category name and a "Products coming next" placeholder.
 - Unknown IDs (e.g. `/category/999`) show a "Category not found" message instead of crashing. Back returns to Home.
 
+### Assignment 4 — Product data and reusable cards
+- `src/data/products.ts` exports the `Product` type `{ id, categoryId, name, price, quantity, image }` and 13 campus products (2–3 per category).
+- Every `product.categoryId` matches a real `category.id` — that is the relationship between the two arrays.
+- `price` is a plain `number` in data; the `₹` symbol is only added in the UI.
+- `src/components/ProductCard.tsx` takes `product: Product` and `onAdd: (product: Product) => void` and shows image, name (max 2 lines), pack size, ₹ price and an ADD button.
+- The category screen uses `products.filter(product => product.categoryId === id)` and renders the results with `ScrollView` + `map` (keyed by `product.id`) in a 2-column grid.
+- ADD shows a product-specific "Cart coming soon" alert. No cart state, counters or storage.
+- Unknown category IDs still show "Category not found".
+
 **Navigation flow**
 
 ```text
@@ -76,3 +85,15 @@ Invalid route `/category/999`:
 <img src="screenshots/assignment-3/category-not-found.png" width="600" />
 
 Demo: [screenshots/assignment-3/Assignment3.MP4](screenshots/assignment-3/Assignment3.MP4)
+
+### Assignment 4
+
+| Stationery | Study Gear | ADD alert |
+|---|---|---|
+| <img src="screenshots/assignment-4/stationery-products.png" width="220" /> | <img src="screenshots/assignment-4/study-gear-products.png" width="220" /> | <img src="screenshots/assignment-4/snacks-add-alert.png" width="220" /> |
+
+| Bottles | Room Essentials |
+|---|---|
+| <img src="screenshots/assignment-4/bottles-products.png" width="220" /> | <img src="screenshots/assignment-4/room-essentials-products.png" width="220" /> |
+
+Demo: [screenshots/assignment-4/Assignment4.MP4](screenshots/assignment-4/Assignment4.MP4)
