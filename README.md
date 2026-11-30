@@ -22,6 +22,15 @@ Scan the QR code with Expo Go, or press `i` / `a` for a simulator.
 - `ScrollView` with a "Shop by Category" title and intro text.
 - All styles in `StyleSheet.create`; `SafeAreaView` from `react-native-safe-area-context`; all text inside `<Text>`.
 
+### Assignment 2 — Interactive Home + data-driven categories
+- Search is now a **controlled** `TextInput`: `searchQuery` state with `value` / `onChangeText`.
+- A ✕ clear button appears only when the input is not empty.
+- When `searchQuery.trim()` is not empty, a "Searching for: ..." preview is shown (no filtering yet).
+- `src/data/categories.ts` exports the `Category` type `{ id, name, image }` and 5 campus categories.
+- `src/components/CategoryCard.tsx` is a reusable, accessible `Pressable` card that takes `category: Category` and `onPress: (category: Category) => void`.
+- Home renders the cards with `categories.map(...)` (keyed by `category.id`) in a 2-column `flexWrap` grid.
+- Tapping a card shows an `Alert` with that category's name.
+
 ## Screenshots
 
 ### Assignment 1
@@ -29,3 +38,11 @@ Scan the QR code with Expo Go, or press `i` / `a` for a simulator.
 | Home | Search focused |
 |---|---|
 | <img src="screenshots/assignment-1/home.png" width="250" /> | <img src="screenshots/assignment-1/home-search-keyboard.png" width="250" /> |
+
+### Assignment 2
+
+| Category grid | Category alert | Search preview |
+|---|---|---|
+| <img src="screenshots/assignment-2/category-grid.png" width="220" /> | <img src="screenshots/assignment-2/category-alert.png" width="220" /> | <img src="screenshots/assignment-2/search-preview.png" width="220" /> |
+
+Demo: [screenshots/assignment-2/Assignment2.MP4](screenshots/assignment-2/Assignment2.MP4)

@@ -1,10 +1,20 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import CategoryCard from '@/components/CategoryCard';
+import { categories, Category } from '@/data/categories';
+
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleCategoryPress = (category: Category) => {
+    Alert.alert(category.name, `You selected ${category.name}. Category pages are coming soon!`);
+  };
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {/* Header: app identity */}
         <View style={styles.header}>
           <View style={styles.headerRow}>
@@ -17,14 +27,31 @@ export default function HomeScreen() {
           <Text style={styles.subTagline}>Delivering to Hostel Block C • Gate 2</Text>
         </View>
 
-        {/* Search (uncontrolled for A1) */}
-        <TextInput
-          style={styles.searchInput}
-          placeholder="Search notebooks, snacks, bottles..."
-          placeholderTextColor="#7A8599"
-        />
+        {/* Controlled search: the TextInput shows whatever is in searchQuery */}
+        <View style={styles.searchRow}>
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search notebooks, snacks, bottles..."
+            placeholderTextColor="#7A8599"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+          {searchQuery.length > 0 && (
+            <Pressable
+              style={styles.clearButton}
+              onPress={() => setSearchQuery('')}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search">
+              <Text style={styles.clearText}>✕</Text>
+            </Pressable>
+          )}
+        </View>
 
-        {/* Category section (cards come in A2) */}
+        {searchQuery.trim() !== '' && (
+          <Text style={styles.searchPreview}>Searching for: {searchQuery.trim()}</Text>
+        )}
+
+        {/* Category section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Shop by Category</Text>
           <Text style={styles.sectionText}>
@@ -35,6 +62,12 @@ export default function HomeScreen() {
           <Text style={styles.sectionText}>
             Browse by category to find what you need before your next class starts.
           </Text>
+        </View>
+
+        <View style={styles.grid}>
+          {categories.map((category) => (
+            <CategoryCard key={category.id} category={category} onPress={handleCategoryPress} />
+          ))}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -61,11 +94,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    flexWrap: 'wrap', // on narrow phones the location pill drops to the next line
     gap: 8,
   },
   appName: {
-    flexShrink: 1,
-    fontSize: 26,
+    fontSize: 24,
     fontWeight: '800',
     color: '#FFFFFF',
   },
@@ -89,14 +122,33 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#C9D1E3',
   },
-  searchInput: {
+  searchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: '#D5DBE8',
     borderRadius: 12,
+  },
+  searchInput: {
+    flex: 1,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
+    color: '#1E2A4A',
+  },
+  clearButton: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  clearText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#7A8599',
+  },
+  searchPreview: {
+    fontSize: 14,
+    fontStyle: 'italic',
     color: '#1E2A4A',
   },
   section: {
@@ -111,5 +163,10 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 22,
     color: '#4A5568',
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
   },
 });
